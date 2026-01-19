@@ -1,0 +1,16 @@
+server/
+shared/
+client/src/
+patches/
+.env
+.env.example
+.gitignore
+.prettierignore
+.prettierrc
+components.json
+ideas.md
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+pnpm-lock.yaml
+package-lock.json
