@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pnpm install && vite build",
+  "buildCommand": "pnpm install && pnpm build:vercel",
   "outputDirectory": "dist/public",
   "env": {
     "VITE_ANALYTICS_ENDPOINT": "https://analytics.example.com",
