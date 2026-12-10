@@ -119,24 +119,28 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-stone-100 text-gray-900">
       {/* Capa */}
-      <header className="relative h-56 sm:h-64 overflow-hidden">
+      <header className="relative h-72 overflow-hidden sm:h-96">
         <img
-          src="/images/banner_agro.jpg"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
+          src="/images/capa_agro.jpg"
+          alt="Colheitadeira trabalhando na lavoura ao pôr do sol"
+          fetchPriority="high"
+          className="lp-cover absolute inset-0 h-full w-full object-cover object-[62%_55%] sm:object-[50%_42%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-red-950/80" />
+        {/* leve escurecida só no topo, para os selos ficarem legíveis */}
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/50 to-transparent" />
+        {/* a foto se dissolve no fundo da página, sem corte seco */}
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent via-stone-100/60 to-stone-100" />
         <div className="relative mx-auto flex h-full max-w-md items-start justify-between px-5 pt-5 text-white">
-          <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur">
+          <span className="rounded-full bg-black/25 px-3 py-1 text-xs font-medium backdrop-blur">
             Só Filtros · Agro
           </span>
-          <span className="flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur">
+          <span className="flex items-center gap-1 rounded-full bg-black/25 px-3 py-1 text-xs font-medium backdrop-blur">
             <MapPin className="h-3.5 w-3.5" /> Brasília - DF
           </span>
         </div>
       </header>
 
-      <main className="relative mx-auto -mt-20 max-w-md px-4 pb-28">
+      <main className="relative mx-auto -mt-24 max-w-md px-4 pb-28">
         {/* Cartão de apresentação */}
         <section className="lp-in rounded-3xl bg-white px-6 pb-6 pt-5 text-center shadow-xl shadow-black/5">
           <div className="mx-auto -mt-20 mb-3 h-32 w-32 rounded-full bg-gradient-to-br from-red-500 to-red-700 p-1 shadow-xl shadow-red-900/20">
@@ -321,7 +325,9 @@ export default function Home() {
       <style>{`
         @keyframes lpIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         .lp-in { animation: lpIn .5s ease-out both; }
-        @media (prefers-reduced-motion: reduce) { .lp-in { animation: none; } }
+        @keyframes lpZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+        .lp-cover { animation: lpZoom 1.6s ease-out both; }
+        @media (prefers-reduced-motion: reduce) { .lp-in, .lp-cover { animation: none; } }
       `}</style>
     </div>
   );
