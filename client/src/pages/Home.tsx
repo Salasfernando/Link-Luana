@@ -54,7 +54,10 @@ const productLines = [
     icon: Droplets,
     title: "Lubrificantes",
     text: "Óleos para motor, transmissão e sistema hidráulico da frota e do maquinário.",
-    brands: [{ name: "Gulf", src: "/images/gulf.png" }],
+    brands: [
+      { name: "Gulf", src: "/images/gulf.png" },
+      { name: "MotorFix", src: "/images/motorfix.png" },
+    ],
     message:
       "Olá, Luana! Preciso de orçamento de LUBRIFICANTES. Aplicação/quantidade: ",
   },
