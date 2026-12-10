@@ -1,253 +1,327 @@
-import { Button } from "@/components/ui/button";
-import { Mail, Phone, Instagram, ExternalLink } from "lucide-react";
-import { useState } from "react";
+import {
+  Droplets,
+  Filter,
+  Instagram,
+  Lightbulb,
+  Mail,
+  MapPin,
+  Phone,
+  UserPlus,
+  Wrench,
+  ExternalLink,
+  ChevronRight,
+} from "lucide-react";
 
 /**
- * Design Philosophy: Minimalismo Corporativo Agro
- * - Paleta: Vermelho (#DC2626), Preto (#1F2937), Branco (#FFFFFF)
- * - Tipografia: Poppins (títulos), Inter (corpo)
- * - Layout: Vertical linear com cartão central e links empilhados
- * - Interações: Hover effects sutis com elevação e mudança de cor
+ * Página de links — Luana Chaves, Consultora de Vendas Agro (Só Filtros)
+ * Ideia: um "cartão de visita de balcão de peças". O cliente do campo chega
+ * pelo celular, quer falar rápido e pedir orçamento. Por isso:
+ * - Capa com a foto da lavoura (de ponta a ponta, sem cortar no meio)
+ * - Um botão principal: pedir orçamento no WhatsApp
+ * - Atalhos: ligar, e-mail, Instagram e salvar contato na agenda
+ * - Linhas de produto com as marcas, cada uma abre o WhatsApp já com a mensagem certa
+ * - Dica para agilizar o orçamento (modelo da máquina / foto do filtro)
  */
 
+const PHONE = "5561992844746";
+const PHONE_LABEL = "(61) 99284-4746";
+const EMAIL = "luannachaves06@gruposofiltros.com.br";
+const INSTAGRAM = "sofiltrosbsb";
+const SITE = "http://sofiltros.com.br/";
+
+const wa = (text: string) =>
+  `https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent(text)}`;
+
+const WA_DEFAULT = wa(
+  "Olá, Luana! Vim pelo seu link e gostaria de um orçamento.",
+);
+
+const productLines = [
+  {
+    id: "filtros",
+    icon: Filter,
+    title: "Filtros",
+    text: "Óleo, ar, combustível e hidráulico para tratores, colheitadeiras, pulverizadores e caminhões.",
+    brands: [
+      { name: "Tecfil", src: "/images/tecfil.png" },
+      { name: "Mann Filter", src: "/images/mann-filter.png" },
+    ],
+    message:
+      "Olá, Luana! Preciso de orçamento de FILTROS. Máquina/modelo: ",
+  },
+  {
+    id: "lubrificantes",
+    icon: Droplets,
+    title: "Lubrificantes",
+    text: "Óleos para motor, transmissão e sistema hidráulico da frota e do maquinário.",
+    brands: [
+      { name: "Gulf", src: "/images/gulf.png" },
+      { name: "MotorFix", src: "/images/motorfix.png" },
+    ],
+    message:
+      "Olá, Luana! Preciso de orçamento de LUBRIFICANTES. Aplicação/quantidade: ",
+  },
+  {
+    id: "aditivos",
+    icon: Wrench,
+    title: "Aditivos e tratamento",
+    text: "Condicionadores de metais e aditivos para proteger o motor e reduzir o desgaste.",
+    brands: [
+      { name: "Militec", src: "/images/militec.png" },
+      { name: "MotorFix", src: "/images/motorfix.png" },
+      { name: "AgroFix", src: "/images/agrofix.png" },
+    ],
+    message:
+      "Olá, Luana! Quero saber mais sobre ADITIVOS e tratamento de motor. ",
+  },
+];
+
+function saveContact() {
+  const vcard = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Chaves;Luana;;;",
+    "FN:Luana Chaves",
+    "ORG:Só Filtros",
+    "TITLE:Consultora de Vendas Agro",
+    `TEL;TYPE=CELL:+${PHONE}`,
+    `EMAIL;TYPE=WORK:${EMAIL}`,
+    `URL:${SITE}`,
+    "ADR;TYPE=WORK:;;;Brasília;DF;;Brasil",
+    "END:VCARD",
+  ].join("\r\n");
+  const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Luana-Chaves-So-Filtros.vcf";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function WhatsAppIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.04.69C5.77.69.67 5.79.67 12.06c0 2 .52 3.96 1.52 5.68L.57 23.69l6.08-1.6a11.33 11.33 0 0 0 5.39 1.37h.01c6.26 0 11.36-5.1 11.37-11.37 0-3.04-1.18-5.89-3.34-8.04z" />
+    </svg>
+  );
+}
+
 export default function Home() {
-  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
-
-  const links = [
-    {
-      id: "whatsapp",
-      icon: Phone,
-      label: "WhatsApp",
-      description: "Fale comigo no WhatsApp",
-      href: "https://api.whatsapp.com/send?phone=556192844746&text=Ol%C3%A1!%20Sou%20Luana%20Chaves,%20Consultora%20de%20Vendas%20Agro.%20Como%20posso%20ajudar%20como%20seu%20neg%C3%B3cio%20hoje?%20Se%20preferir,%20j%C3%A1%20deixe%20sua%20d%C3%BAvida%20ou%20pedido%20que%20te%20respondo%20em%20instantes",
-      color: "hover:bg-green-50",
-      borderColor: "hover:border-green-400",
-    },
-    {
-      id: "instagram",
-      icon: Instagram,
-      label: "Instagram",
-      description: "@sofiltrosbsb",
-      href: "https://instagram.com/sofiltrosbsb",
-      color: "hover:bg-pink-50",
-      borderColor: "hover:border-pink-400",
-    },
-    {
-      id: "email",
-      icon: Mail,
-      label: "E-mail",
-      description: "luannachaves06@gruposofiltros.com.br",
-      href: "mailto:luannachaves06@gruposofiltros.com.br",
-      color: "hover:bg-blue-50",
-      borderColor: "hover:border-blue-400",
-    },
-    {
-      id: "sofiltros",
-      icon: ExternalLink,
-      label: "Conheça a Só Filtros",
-      description: "Visite nosso site oficial",
-      href: "http://sofiltros.com.br/",
-      color: "hover:bg-red-50",
-      borderColor: "hover:border-red-400",
-    },
-  ];
-
-  const partners = [
-    { name: "MotorFix", src: "/images/motorfix.png" },
-    { name: "AgroFix", src: "/images/agrofix.png" },
-    { name: "Gulf", src: "/images/gulf.png" },
-    { name: "Militec", src: "/images/militec.png" },
-    { name: "Tecfil", src: "/images/tecfil.png" },
-    { name: "Mann Filter", src: "/images/mann-filter.png" },
+  const quick = [
+    { label: "Ligar", icon: Phone, href: `tel:+${PHONE}` },
+    { label: "E-mail", icon: Mail, href: `mailto:${EMAIL}` },
+    { label: "Instagram", icon: Instagram, href: `https://instagram.com/${INSTAGRAM}`, external: true },
   ];
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Background com imagem */}
-      <div
-        className="absolute inset-0 bg-cover bg-center opacity-5"
-        style={{
-          backgroundImage: "url('/images/banner_agro.jpg')",
-        }}
-      />
+    <div className="min-h-screen bg-stone-100 text-gray-900">
+      {/* Capa */}
+      <header className="relative h-56 sm:h-64 overflow-hidden">
+        <img
+          src="/images/banner_agro.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-red-950/80" />
+        <div className="relative mx-auto flex h-full max-w-md items-start justify-between px-5 pt-5 text-white">
+          <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur">
+            Só Filtros · Agro
+          </span>
+          <span className="flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur">
+            <MapPin className="h-3.5 w-3.5" /> Brasília - DF
+          </span>
+        </div>
+      </header>
 
-      {/* Conteúdo Principal */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-12">
-        <div className="w-full max-w-md">
-          {/* Logo da marca */}
-          <div className="flex justify-center mb-8">
+      <main className="relative mx-auto -mt-20 max-w-md px-4 pb-28">
+        {/* Cartão de apresentação */}
+        <section className="lp-in rounded-3xl bg-white px-6 pb-6 pt-5 text-center shadow-xl shadow-black/5">
+          <div className="mx-auto -mt-20 mb-3 h-32 w-32 rounded-full bg-gradient-to-br from-red-500 to-red-700 p-1 shadow-xl shadow-red-900/20">
             <img
-              src="/images/logo_luana.png"
-              alt="Luana Chaves - Consultora Agro"
-              className="h-24 w-24 object-contain"
+              src="/images/luana_foto.jpg"
+              alt="Foto de Luana Chaves segurando grãos de milho"
+              className="h-full w-full rounded-full border-4 border-white object-cover"
             />
           </div>
+          <h1 className="text-3xl leading-tight text-gray-900">Luana Chaves</h1>
+          <p className="subtitle mt-1 text-red-600">Consultora de Vendas Agro</p>
+          <p className="mx-auto mt-3 max-w-xs text-sm text-gray-600">
+            Filtros, lubrificantes e aditivos para manter sua máquina
+            trabalhando no campo, com atendimento direto comigo.
+          </p>
 
-          {/* Informações principais */}
-          <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">
-              Luana Chaves
-            </h1>
-            <p className="subtitle text-lg text-red-600 mb-4">
-              Consultora de Vendas Agro
-            </p>
-            <div className="w-16 h-1 bg-red-600 mx-auto mb-4" />
-            <p className="text-gray-600 text-sm">
-              Especialista em soluções de filtros e lubrificantes para o agronegócio
-            </p>
-          </div>
+          {/* CTA principal */}
+          <a
+            href={WA_DEFAULT}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 flex w-full items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-5 py-4 text-base font-semibold text-white shadow-lg shadow-green-600/25 transition hover:-translate-y-0.5 hover:bg-[#1ebe5a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
+          >
+            <WhatsAppIcon className="h-6 w-6" />
+            Orçamento no WhatsApp
+          </a>
+          <p className="mt-2 flex items-center justify-center gap-1 text-xs text-gray-500">
+            <Phone className="h-3.5 w-3.5" /> {PHONE_LABEL}
+          </p>
 
-          {/* Cartão de contato rápido */}
-          <div className="bg-gray-50 rounded-lg p-6 mb-8 border-l-4 border-red-600">
-            <p className="text-sm text-gray-600 mb-3">
-              <span className="font-semibold text-gray-900">Empresa:</span> Só Filtros
-            </p>
-            <p className="text-sm text-gray-600 mb-3">
-              <span className="font-semibold text-gray-900">Telefone:</span>{" "}
+          {/* Atalhos */}
+          <div className="mt-5 grid grid-cols-4 gap-2">
+            {quick.map(({ label, icon: Icon, href, external }) => (
               <a
-                href="tel:+5561992844746"
-                className="text-red-600 hover:text-red-700 font-medium"
+                key={label}
+                href={href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="group flex flex-col items-center gap-1.5 rounded-2xl py-2 text-xs font-medium text-gray-700 transition hover:bg-red-50"
               >
-                +55 (61) 99284-4746
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-800 transition group-hover:bg-red-600 group-hover:text-white">
+                  <Icon className="h-5 w-5" />
+                </span>
+                {label}
               </a>
-            </p>
-            <p className="text-sm text-gray-600">
-              <span className="font-semibold text-gray-900">Localização:</span> Brasília - DF
-            </p>
+            ))}
+            <button
+              type="button"
+              onClick={saveContact}
+              className="group flex flex-col items-center gap-1.5 rounded-2xl py-2 text-xs font-medium text-gray-700 transition hover:bg-red-50"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-800 transition group-hover:bg-red-600 group-hover:text-white">
+                <UserPlus className="h-5 w-5" />
+              </span>
+              Salvar
+            </button>
           </div>
+        </section>
 
-          {/* Links principais */}
-          <div className="space-y-3 mb-8">
-            {links.map((link) => {
-              const Icon = link.icon;
-              const isHovered = hoveredLink === link.id;
-
+        {/* Linhas de produto */}
+        <section className="mt-8">
+          <h2 className="px-1 text-lg text-gray-900">O que você precisa?</h2>
+          <p className="px-1 text-sm text-gray-600">
+            Toque numa linha e me mande o pedido já pronto.
+          </p>
+          <div className="mt-4 space-y-3">
+            {productLines.map((line, i) => {
+              const Icon = line.icon;
               return (
                 <a
-                  key={link.id}
-                  href={link.href}
+                  key={line.id}
+                  href={wa(line.message)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onMouseEnter={() => setHoveredLink(link.id)}
-                  onMouseLeave={() => setHoveredLink(null)}
-                  className={`
-                    flex items-center gap-4 p-4 rounded-lg border-2 border-gray-200
-                    transition-all duration-300 ease-out
-                    ${isHovered ? `${link.color} ${link.borderColor} shadow-lg translate-y-[-2px]` : "bg-white"}
-                  `}
+                  style={{ animationDelay: `${0.1 + i * 0.08}s` }}
+                  className="lp-in group flex gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-red-300 hover:shadow-lg"
                 >
-                  <div className="flex-shrink-0">
-                    <Icon
-                      className={`w-6 h-6 transition-colors duration-300 ${
-                        isHovered ? "text-red-600" : "text-gray-600"
-                      }`}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-gray-900 text-sm">
-                      {link.label}
-                    </p>
-                    <p className="text-xs text-gray-500 truncate">
-                      {link.description}
-                    </p>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-red-600 text-white">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-gray-900">{line.title}</span>
+                      <ChevronRight className="h-5 w-5 flex-none text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-red-600" />
+                    </span>
+                    <span className="mt-0.5 block text-sm text-gray-600">{line.text}</span>
+                    <span className="mt-3 flex flex-wrap items-center gap-2">
+                      {line.brands.map((b) => (
+                        <img
+                          key={b.name}
+                          src={b.src}
+                          alt={b.name}
+                          title={b.name}
+                          className="h-9 w-9 rounded-lg object-cover ring-1 ring-gray-200"
+                        />
+                      ))}
+                    </span>
+                  </span>
                 </a>
               );
             })}
           </div>
+        </section>
 
-          {/* Divisor */}
-          <div className="flex items-center gap-4 my-8">
-            <div className="flex-1 h-px bg-gray-200" />
-            <span className="text-xs text-gray-500 uppercase font-semibold">
-              Parceiros
+        {/* Dica */}
+        <section className="mt-6 flex gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">
+          <Lightbulb className="mt-0.5 h-5 w-5 flex-none text-amber-600" />
+          <p>
+            <strong>Para agilizar o orçamento:</strong> mande a marca e o modelo
+            da máquina, o código da peça ou uma foto do filtro antigo.
+          </p>
+        </section>
+
+        {/* Mais */}
+        <section className="mt-8 space-y-3">
+          <a
+            href={`https://instagram.com/${INSTAGRAM}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-pink-300 hover:shadow-md"
+          >
+            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 via-pink-500 to-purple-600 text-white">
+              <Instagram className="h-5 w-5" />
             </span>
-            <div className="flex-1 h-px bg-gray-200" />
-          </div>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">Instagram</span>
+              <span className="block truncate text-sm text-gray-600">@{INSTAGRAM} · novidades e promoções</span>
+            </span>
+            <ExternalLink className="h-4 w-4 flex-none text-gray-400" />
+          </a>
+          <a
+            href={SITE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-red-300 hover:shadow-md"
+          >
+            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-gray-900 text-white">
+              <ExternalLink className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">Conheça a Só Filtros</span>
+              <span className="block truncate text-sm text-gray-600">Site oficial da empresa</span>
+            </span>
+            <ChevronRight className="h-5 w-5 flex-none text-gray-400" />
+          </a>
+          <a
+            href={`mailto:${EMAIL}`}
+            className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-blue-300 hover:shadow-md"
+          >
+            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-blue-600 text-white">
+              <Mail className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">E-mail</span>
+              <span className="block truncate text-sm text-gray-600">{EMAIL}</span>
+            </span>
+          </a>
+        </section>
 
-          {/* Logos dos parceiros */}
-          <div className="grid grid-cols-3 gap-3 mb-8">
-            {partners.map((partner) => (
-              <div
-                key={partner.name}
-                className="flex items-center justify-center p-3 bg-gray-50 rounded-lg border border-gray-200 hover:border-red-600 transition-colors"
-              >
-                <img
-                  src={partner.src}
-                  alt={partner.name}
-                  className="h-8 object-contain"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = "none";
-                  }}
-                />
-              </div>
-            ))}
-          </div>
+        {/* Rodapé */}
+        <footer className="mt-10 text-center text-xs text-gray-500">
+          <img
+            src="/images/logo_luana_chaves.jpg"
+            alt="Logo Luana Chaves"
+            className="mx-auto mb-3 h-24 w-24 rounded-2xl object-cover shadow-sm ring-1 ring-gray-200"
+          />
+          <p>© {new Date().getFullYear()} Luana Chaves · Consultora de Vendas Agro · Só Filtros</p>
+          <p className="mt-1 font-medium text-gray-500">Desenvolvido por Salas Tech</p>
+        </footer>
+      </main>
 
-          {/* Rodapé */}
-          <div className="text-center py-6 border-t border-gray-200">
-            <p className="text-xs text-gray-500 mb-2">
-              © 2026 Luana Chaves - Consultora Agro
-            </p>
-            <p className="text-xs text-gray-400">
-              Desenvolvido por Salas Tech Solutions
-            </p>
-          </div>
-        </div>
-      </div>
+      {/* Botão flutuante do WhatsApp */}
+      <a
+        href={WA_DEFAULT}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar no WhatsApp"
+        className="fixed bottom-5 right-5 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-green-700/30 transition hover:scale-105"
+      >
+        <WhatsAppIcon className="h-7 w-7" />
+      </a>
 
-      {/* Animações */}
       <style>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes slideInDown {
-          from {
-            opacity: 0;
-            transform: translateY(-20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        div:has(> h1) {
-          animation: slideInDown 0.6s ease-out;
-        }
-
-        a[href^="https://wa.me"],
-        a[href^="https://instagram"],
-        a[href^="mailto"],
-        a[href^="http://sofiltros"] {
-          animation: fadeIn 0.5s ease-out;
-          animation-fill-mode: both;
-        }
-
-        a[href^="https://wa.me"] {
-          animation-delay: 0.1s;
-        }
-
-        a[href^="https://instagram"] {
-          animation-delay: 0.2s;
-        }
-
-        a[href^="mailto"] {
-          animation-delay: 0.3s;
-        }
-
-        a[href^="http://sofiltros"] {
-          animation-delay: 0.4s;
-        }
+        @keyframes lpIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .lp-in { animation: lpIn .5s ease-out both; }
+        @media (prefers-reduced-motion: reduce) { .lp-in { animation: none; } }
       `}</style>
     </div>
   );
