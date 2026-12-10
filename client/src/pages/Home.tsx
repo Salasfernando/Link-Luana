@@ -300,7 +300,7 @@ export default function Home() {
             className="mx-auto mb-3 h-24 w-24 rounded-2xl object-cover shadow-sm ring-1 ring-gray-200"
           />
           <p>© {new Date().getFullYear()} Luana Chaves · Consultora de Vendas Agro · Só Filtros</p>
-          <p className="mt-1 text-gray-400">Desenvolvido por Salas Tech Solutions</p>
+          <p className="mt-1 font-medium text-gray-500">Desenvolvido por Salas Tech</p>
         </footer>
       </main>
 
