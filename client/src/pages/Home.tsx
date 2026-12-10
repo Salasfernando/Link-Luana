@@ -136,11 +136,11 @@ export default function Home() {
       <main className="relative mx-auto -mt-20 max-w-md px-4 pb-28">
         {/* Cartão de apresentação */}
         <section className="lp-in rounded-3xl bg-white px-6 pb-6 pt-5 text-center shadow-xl shadow-black/5">
-          <div className="mx-auto -mt-16 mb-3 flex h-28 w-28 items-center justify-center rounded-full border-4 border-white bg-white shadow-lg">
+          <div className="mx-auto -mt-20 mb-3 h-32 w-32 rounded-full bg-gradient-to-br from-red-500 to-red-700 p-1 shadow-xl shadow-red-900/20">
             <img
-              src="/images/logo_luana.png"
-              alt="Logo Luana Chaves"
-              className="h-24 w-24 object-contain"
+              src="/images/luana_foto.jpg"
+              alt="Foto de Luana Chaves segurando grãos de milho"
+              className="h-full w-full rounded-full border-4 border-white object-cover"
             />
           </div>
           <h1 className="text-3xl leading-tight text-gray-900">Luana Chaves</h1>
@@ -294,6 +294,11 @@ export default function Home() {
 
         {/* Rodapé */}
         <footer className="mt-10 text-center text-xs text-gray-500">
+          <img
+            src="/images/logo_luana_chaves.jpg"
+            alt="Logo Luana Chaves"
+            className="mx-auto mb-3 h-24 w-24 rounded-2xl object-cover shadow-sm ring-1 ring-gray-200"
+          />
           <p>© {new Date().getFullYear()} Luana Chaves · Consultora de Vendas Agro · Só Filtros</p>
           <p className="mt-1 text-gray-400">Desenvolvido por Salas Tech Solutions</p>
         </footer>
