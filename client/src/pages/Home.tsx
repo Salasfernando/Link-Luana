@@ -212,13 +212,16 @@ export default function Home() {
           <p className="mt-2 flex items-center justify-center gap-1 text-xs text-gray-600">
             <Phone className="h-3.5 w-3.5" /> {PHONE_LABEL}
           </p>
-          <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-gray-600">
-            <span
-              className={`h-2 w-2 rounded-full ${open ? "bg-green-500" : "bg-gray-400"}`}
-              aria-hidden="true"
-            />
-            <span className="font-semibold text-gray-800">{open ? "Atendendo agora" : "Fora do horário"}</span>
-            · Seg a sex 8h–18h · Sáb 8h–12h
+          <p className="mt-1.5 text-xs text-gray-600">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-gray-800">
+              <span
+                className={`h-2 w-2 rounded-full ${open ? "bg-green-500" : "bg-gray-400"}`}
+                aria-hidden="true"
+              />
+              {open ? "Atendendo agora" : "Fora do horário"}
+            </span>
+            <span className="whitespace-nowrap"> · Seg a sex 8h–18h</span>
+            <span className="whitespace-nowrap"> · Sáb 8h–12h</span>
           </p>
 
           {/* Atalhos */}
