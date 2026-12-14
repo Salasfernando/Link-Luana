@@ -38,7 +38,8 @@ const ADDRESS_CITY = "Brasília - DF · CEP 72001-835";
 const LAT = -15.7910355;
 const LNG = -48.0218188;
 const MAP_LINK = "https://maps.app.goo.gl/xpSRYSyBtnTjtE7m9";
-const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent("Só Filtros, Rua 10 B Marginal Estrutural, Vicente Pires, Brasília - DF")}&ll=${LAT},${LNG}&z=16&output=embed`;
+// cid = ficha da Só Filtros no Google Maps (mostra o pino com o nome da loja)
+const MAP_EMBED = "https://maps.google.com/maps?cid=14218929532046166224&z=16&output=embed";
 const UBER_ADDRESS = encodeURIComponent("Só Filtros, Rua 10 B Marginal Estrutural, Vicente Pires, Brasília - DF");
 const routes = [
   { label: "Google Maps", href: MAP_LINK, className: "bg-white text-gray-900 ring-1 ring-gray-200 hover:ring-gray-300" },
