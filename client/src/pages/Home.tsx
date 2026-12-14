@@ -121,10 +121,10 @@ export default function Home() {
       {/* Capa */}
       <header className="relative h-72 overflow-hidden sm:h-96">
         <img
-          src="/images/capa_feijao.jpg"
-          alt="Luana Chaves numa lavoura de feijão irrigada por pivô"
+          src="/images/capa_agro.jpg"
+          alt="Colheitadeira trabalhando na lavoura ao pôr do sol"
           fetchPriority="high"
-          className="lp-cover absolute inset-0 h-full w-full object-cover object-[100%_0%] sm:object-[50%_30%]"
+          className="lp-cover absolute inset-0 h-full w-full object-cover object-[62%_55%] sm:object-[50%_42%]"
         />
         {/* leve escurecida só no topo, para os selos ficarem legíveis */}
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/50 to-transparent" />
@@ -145,8 +145,8 @@ export default function Home() {
         <section className="lp-in rounded-3xl bg-white px-6 pb-6 pt-5 text-center shadow-xl shadow-black/5">
           <div className="mx-auto -mt-20 mb-3 h-32 w-32 rounded-full bg-gradient-to-br from-red-500 to-red-700 p-1 shadow-xl shadow-red-900/20">
             <img
-              src="/images/luana_foto.jpg"
-              alt="Foto de Luana Chaves segurando grãos de milho"
+              src="/images/luana_foto_feijao.jpg"
+              alt="Foto de Luana Chaves na lavoura de feijão"
               className="h-full w-full rounded-full border-4 border-white object-cover"
             />
           </div>
