@@ -38,7 +38,7 @@ const ADDRESS_CITY = "Brasília - DF · CEP 72001-835";
 const LAT = -15.7910355;
 const LNG = -48.0218188;
 const MAP_LINK = "https://maps.app.goo.gl/xpSRYSyBtnTjtE7m9";
-const MAP_EMBED = `https://www.google.com/maps?q=${LAT},${LNG}&z=16&output=embed`;
+const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent("Só Filtros, Rua 10 B Marginal Estrutural, Vicente Pires, Brasília - DF")}&ll=${LAT},${LNG}&z=16&output=embed`;
 const UBER_ADDRESS = encodeURIComponent("Só Filtros, Rua 10 B Marginal Estrutural, Vicente Pires, Brasília - DF");
 const routes = [
   { label: "Google Maps", href: MAP_LINK, className: "bg-white text-gray-900 ring-1 ring-gray-200 hover:ring-gray-300" },
@@ -344,7 +344,7 @@ export default function Home() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-umami-event={`rota-${r.label.toLowerCase().replace(/\s+/g, "-")}`}
-                    className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-sm font-semibold transition ${r.className}`}
+                    className={`flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-2.5 text-sm font-semibold transition ${r.className}`}
                   >
                     {r.label === "Uber" ? <Car className="h-4 w-4" /> : <Navigation className="h-4 w-4" />}
                     {r.label}
