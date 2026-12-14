@@ -33,15 +33,17 @@ const INSTAGRAM = "sofiltrosbsb";
 const SITE = "https://sofiltros.com.br/";
 
 // Endereço da loja (usado no mapa e nos botões de rota)
-const ADDRESS_LINE = "QNM 7, Lote 48, Loja 01 · Ceilândia";
-const ADDRESS_CITY = "Brasília - DF · CEP 72215-070";
-const ADDRESS_QUERY = "Só Filtros, QNM 7 Lote 48 Loja 01, Ceilândia, Brasília - DF, 72215-070";
-const q = encodeURIComponent(ADDRESS_QUERY);
-const MAP_EMBED = `https://www.google.com/maps?q=${q}&output=embed`;
+const ADDRESS_LINE = "Rua 10 B, Marginal Estrutural · St. Hab. Vicente Pires";
+const ADDRESS_CITY = "Brasília - DF · CEP 72001-835";
+const LAT = -15.7910355;
+const LNG = -48.0218188;
+const MAP_LINK = "https://maps.app.goo.gl/xpSRYSyBtnTjtE7m9";
+const MAP_EMBED = `https://www.google.com/maps?q=${LAT},${LNG}&z=16&output=embed`;
+const UBER_ADDRESS = encodeURIComponent("Só Filtros, Rua 10 B Marginal Estrutural, Vicente Pires, Brasília - DF");
 const routes = [
-  { label: "Google Maps", href: `https://www.google.com/maps/dir/?api=1&destination=${q}`, className: "bg-white text-gray-900 ring-1 ring-gray-200 hover:ring-gray-300" },
-  { label: "Waze", href: `https://waze.com/ul?q=${q}&navigate=yes`, className: "bg-[#33CCFF] text-gray-900 hover:bg-[#1fbdf0]" },
-  { label: "Uber", href: `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${q}`, className: "bg-black text-white hover:bg-gray-800" },
+  { label: "Google Maps", href: MAP_LINK, className: "bg-white text-gray-900 ring-1 ring-gray-200 hover:ring-gray-300" },
+  { label: "Waze", href: `https://waze.com/ul?ll=${LAT},${LNG}&navigate=yes`, className: "bg-[#33CCFF] text-gray-900 hover:bg-[#1fbdf0]" },
+  { label: "Uber", href: `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${LAT}&dropoff[longitude]=${LNG}&dropoff[nickname]=S%C3%B3%20Filtros&dropoff[formatted_address]=${UBER_ADDRESS}`, className: "bg-black text-white hover:bg-gray-800" },
 ];
 
 // Horário de atendimento (horário de Brasília)
@@ -125,7 +127,7 @@ function saveContact() {
     `TEL;TYPE=CELL:+${PHONE}`,
     `EMAIL;TYPE=WORK:${EMAIL}`,
     `URL:${SITE}`,
-    "ADR;TYPE=WORK:;;QNM 7 Lote 48 Loja 01 - Ceilândia;Brasília;DF;72215-070;Brasil",
+    "ADR;TYPE=WORK:;;Rua 10 B Marginal Estrutural - St. Hab. Vicente Pires;Brasília;DF;72001-835;Brasil",
     "END:VCARD",
   ].join("\r\n");
   const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
