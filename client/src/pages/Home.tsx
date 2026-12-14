@@ -10,6 +10,9 @@ import {
   Wrench,
   ExternalLink,
   ChevronRight,
+  Clock,
+  Navigation,
+  Car,
 } from "lucide-react";
 
 /**
@@ -27,7 +30,45 @@ const PHONE = "5561992844746";
 const PHONE_LABEL = "(61) 99284-4746";
 const EMAIL = "luannachaves06@gruposofiltros.com.br";
 const INSTAGRAM = "sofiltrosbsb";
-const SITE = "http://sofiltros.com.br/";
+const SITE = "https://sofiltros.com.br/";
+
+// Endereço da loja (usado no mapa e nos botões de rota)
+const ADDRESS_LINE = "Rua 10 B, Marginal Estrutural · St. Hab. Vicente Pires";
+const ADDRESS_CITY = "Brasília - DF · CEP 72001-835";
+const LAT = -15.7910355;
+const LNG = -48.0218188;
+const MAP_LINK = "https://maps.app.goo.gl/xpSRYSyBtnTjtE7m9";
+// cid = ficha da Só Filtros no Google Maps (mostra o pino com o nome da loja)
+const MAP_EMBED = "https://maps.google.com/maps?cid=14218929532046166224&z=16&output=embed";
+const UBER_ADDRESS = encodeURIComponent("Só Filtros, Rua 10 B Marginal Estrutural, Vicente Pires, Brasília - DF");
+const routes = [
+  { label: "Google Maps", href: MAP_LINK, className: "bg-white text-gray-900 ring-1 ring-gray-200 hover:ring-gray-300" },
+  { label: "Waze", href: `https://waze.com/ul?ll=${LAT},${LNG}&navigate=yes`, className: "bg-[#33CCFF] text-gray-900 hover:bg-[#1fbdf0]" },
+  { label: "Uber", href: `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${LAT}&dropoff[longitude]=${LNG}&dropoff[nickname]=S%C3%B3%20Filtros&dropoff[formatted_address]=${UBER_ADDRESS}`, className: "bg-black text-white hover:bg-gray-800" },
+];
+
+// Horário de atendimento (horário de Brasília)
+const HOURS = [
+  { days: "Segunda a sexta", time: "08h às 18h" },
+  { days: "Sábado", time: "08h às 12h" },
+  { days: "Domingo", time: "Fechado" },
+];
+
+function isOpenNow(): boolean {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Sao_Paulo",
+    weekday: "short",
+    hour: "numeric",
+    minute: "numeric",
+    hourCycle: "h23",
+  }).formatToParts(new Date());
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  const day = get("weekday");
+  const mins = Number(get("hour")) * 60 + Number(get("minute"));
+  if (day === "Sun") return false;
+  if (day === "Sat") return mins >= 8 * 60 && mins < 12 * 60;
+  return mins >= 8 * 60 && mins < 18 * 60;
+}
 
 const wa = (text: string) =>
   `https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent(text)}`;
@@ -87,7 +128,7 @@ function saveContact() {
     `TEL;TYPE=CELL:+${PHONE}`,
     `EMAIL;TYPE=WORK:${EMAIL}`,
     `URL:${SITE}`,
-    "ADR;TYPE=WORK:;;;Brasília;DF;;Brasil",
+    "ADR;TYPE=WORK:;;Rua 10 B Marginal Estrutural - St. Hab. Vicente Pires;Brasília;DF;72001-835;Brasil",
     "END:VCARD",
   ].join("\r\n");
   const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
@@ -110,6 +151,7 @@ function WhatsAppIcon({ className = "" }: { className?: string }) {
 }
 
 export default function Home() {
+  const open = isOpenNow();
   const quick = [
     { label: "Ligar", icon: Phone, href: `tel:+${PHONE}` },
     { label: "E-mail", icon: Mail, href: `mailto:${EMAIL}` },
@@ -162,13 +204,25 @@ export default function Home() {
             href={WA_DEFAULT}
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event="whatsapp-orcamento"
             className="mt-5 flex w-full items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-5 py-4 text-base font-semibold text-white shadow-lg shadow-green-600/25 transition hover:-translate-y-0.5 hover:bg-[#1ebe5a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
           >
             <WhatsAppIcon className="h-6 w-6" />
             Orçamento no WhatsApp
           </a>
-          <p className="mt-2 flex items-center justify-center gap-1 text-xs text-gray-500">
+          <p className="mt-2 flex items-center justify-center gap-1 text-xs text-gray-600">
             <Phone className="h-3.5 w-3.5" /> {PHONE_LABEL}
+          </p>
+          <p className="mt-1.5 text-xs text-gray-600">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-gray-800">
+              <span
+                className={`h-2 w-2 rounded-full ${open ? "bg-green-500" : "bg-gray-400"}`}
+                aria-hidden="true"
+              />
+              {open ? "Atendendo agora" : "Fora do horário"}
+            </span>
+            <span className="whitespace-nowrap"> · Seg a sex 8h–18h</span>
+            <span className="whitespace-nowrap"> · Sáb 8h–12h</span>
           </p>
 
           {/* Atalhos */}
@@ -177,6 +231,7 @@ export default function Home() {
               <a
                 key={label}
                 href={href}
+                data-umami-event={`atalho-${label.toLowerCase()}`}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="group flex flex-col items-center gap-1.5 rounded-2xl py-2 text-xs font-medium text-gray-700 transition hover:bg-red-50"
               >
@@ -189,6 +244,7 @@ export default function Home() {
             <button
               type="button"
               onClick={saveContact}
+              data-umami-event="atalho-salvar-contato"
               className="group flex flex-col items-center gap-1.5 rounded-2xl py-2 text-xs font-medium text-gray-700 transition hover:bg-red-50"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-800 transition group-hover:bg-red-600 group-hover:text-white">
@@ -214,6 +270,7 @@ export default function Home() {
                   href={wa(line.message)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-umami-event={`linha-${line.id}`}
                   style={{ animationDelay: `${0.1 + i * 0.08}s` }}
                   className="lp-in group flex gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-red-300 hover:shadow-lg"
                 >
@@ -233,7 +290,10 @@ export default function Home() {
                           src={b.src}
                           alt={b.name}
                           title={b.name}
-                          className="h-9 w-9 rounded-lg object-cover ring-1 ring-gray-200"
+                          loading="lazy"
+                          width={44}
+                          height={44}
+                          className="h-11 w-11 rounded-lg object-cover ring-1 ring-gray-200"
                         />
                       ))}
                     </span>
@@ -251,6 +311,69 @@ export default function Home() {
             <strong>Para agilizar o orçamento:</strong> mande a marca e o modelo
             da máquina, o código da peça ou uma foto do filtro antigo.
           </p>
+        </section>
+
+        {/* Onde estamos */}
+        <section className="mt-8">
+          <h2 className="px-1 text-lg text-gray-900">Onde estamos</h2>
+          <div className="mt-3 overflow-hidden rounded-2xl border border-gray-200 bg-white">
+            <iframe
+              title="Mapa da loja Só Filtros"
+              src={MAP_EMBED}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block h-56 w-full border-0"
+            />
+            <div className="p-4">
+              <p className="flex items-start gap-2 text-sm text-gray-700">
+                <MapPin className="mt-0.5 h-4 w-4 flex-none text-red-600" />
+                <span>
+                  <strong className="block text-gray-900">Só Filtros</strong>
+                  {ADDRESS_LINE}
+                  <br />
+                  {ADDRESS_CITY}
+                </span>
+              </p>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-gray-600">
+                Como chegar
+              </p>
+              <div className="mt-2 grid grid-cols-3 gap-2">
+                {routes.map((r) => (
+                  <a
+                    key={r.label}
+                    href={r.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-umami-event={`rota-${r.label.toLowerCase().replace(/\s+/g, "-")}`}
+                    className={`flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-2.5 text-sm font-semibold transition ${r.className}`}
+                  >
+                    {r.label === "Uber" ? <Car className="h-4 w-4" /> : <Navigation className="h-4 w-4" />}
+                    {r.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Horário */}
+          <div className="mt-3 rounded-2xl border border-gray-200 bg-white p-4">
+            <p className="flex items-center gap-2 font-semibold text-gray-900">
+              <Clock className="h-4 w-4 text-red-600" /> Horário de atendimento
+              <span
+                className={`ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ${open ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-700"}`}
+              >
+                {open ? "Aberto agora" : "Fechado agora"}
+              </span>
+            </p>
+            <dl className="mt-3 space-y-1.5 text-sm">
+              {HOURS.map((h) => (
+                <div key={h.days} className="flex justify-between gap-4">
+                  <dt className="text-gray-600">{h.days}</dt>
+                  <dd className="font-medium text-gray-900">{h.time}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         {/* Mais */}
@@ -285,29 +408,20 @@ export default function Home() {
             </span>
             <ChevronRight className="h-5 w-5 flex-none text-gray-400" />
           </a>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-blue-300 hover:shadow-md"
-          >
-            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-blue-600 text-white">
-              <Mail className="h-5 w-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold">E-mail</span>
-              <span className="block truncate text-sm text-gray-600">{EMAIL}</span>
-            </span>
-          </a>
         </section>
 
         {/* Rodapé */}
-        <footer className="mt-10 text-center text-xs text-gray-500">
+        <footer className="mt-10 text-center text-xs text-gray-600">
           <img
-            src="/images/logo_luana_chaves_feijao.jpg"
+            src="/images/logo_luana_chaves_256.jpg"
             alt="Logo Luana Chaves"
+            loading="lazy"
+            width={96}
+            height={96}
             className="mx-auto mb-3 h-24 w-24 rounded-2xl object-cover shadow-sm ring-1 ring-gray-200"
           />
           <p>© {new Date().getFullYear()} Luana Chaves · Consultora de Vendas Agro · Só Filtros</p>
-          <p className="mt-1 font-medium text-gray-500">Desenvolvido por Salas Tech</p>
+          <p className="mt-1 font-medium text-gray-600">Desenvolvido por Salas Tech</p>
         </footer>
       </main>
 
@@ -317,6 +431,7 @@ export default function Home() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar no WhatsApp"
+        data-umami-event="whatsapp-flutuante"
         className="fixed bottom-5 right-5 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-green-700/30 transition hover:scale-105"
       >
         <WhatsAppIcon className="h-7 w-7" />

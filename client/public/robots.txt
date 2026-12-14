@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://luana-chaves.netlify.app/sitemap.xml
