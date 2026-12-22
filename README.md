@@ -27,7 +27,7 @@
   <a href="#-tecnologias">Tecnologias</a> •
   <a href="#-como-usar">Como usar</a> •
   <a href="#-estrutura">Estrutura</a> •
-  <a href="#-autor">Autor</a>
+  <a href="#%E2%80%8D-autor">Autor</a>
 </p>
 
 ---
